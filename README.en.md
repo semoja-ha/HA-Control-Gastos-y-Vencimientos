@@ -12,8 +12,7 @@ A page in the Home Assistant sidebar to keep track of what falls due at home: su
 
 *Made-up data. Left: the list. Middle: filtering by type shows its totals. Right: a custom category.*
 
-> **Version 0.2.0, early.** 0.1 is in use in one home; what is new in 0.2.0 has been tested with made-up data. Tested only with Home Assistant 2026.12.
-
+> > **Version 0.2.0.** In use in one home, with Home Assistant 2026.12.
 ## What it does
 
 - **A list sorted by date**, with overdue and upcoming items on top.
