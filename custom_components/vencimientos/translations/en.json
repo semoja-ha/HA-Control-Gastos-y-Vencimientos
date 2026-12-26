@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vencimientos",
+        "description": "Choose how and when to be notified. You can change it later in Configure. If you choose no channel, reminders appear in Home Assistant's notifications. The app itself is in Spanish only.",
+        "data": {
+          "hora": "Time of the reminders",
+          "entidades": "Notify through (Telegram and others)",
+          "servicios": "Notify these phones (Home Assistant app)",
+          "detalle": "Include name and date in the reminder",
+          "solo_admin": "Administrators only"
+        },
+        "data_description": {
+          "detalle": "When off, the reminder only says how many items are due. It never includes amounts.",
+          "solo_admin": "When off, any user of this home can open and change the items. The calendar and the sensor are visible to everyone in any case."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Vencimientos is already installed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vencimientos",
+        "description": "If you choose no channel, reminders appear in Home Assistant's notifications.",
+        "data": {
+          "hora": "Time of the reminders",
+          "entidades": "Notify through (Telegram and others)",
+          "servicios": "Notify these phones (Home Assistant app)",
+          "detalle": "Include name and date in the reminder",
+          "solo_admin": "Administrators only"
+        },
+        "data_description": {
+          "detalle": "When off, the reminder only says how many items are due. It never includes amounts.",
+          "solo_admin": "When off, any user of this home can open and change the items. The calendar and the sensor are visible to everyone in any case."
+        }
+      }
+    }
+  }
+}

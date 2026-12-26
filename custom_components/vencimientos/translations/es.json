@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vencimientos",
+        "description": "Elige cómo y cuándo avisar. Se puede cambiar después en Configurar. Si no eliges ningún canal, los avisos salen en las notificaciones de Home Assistant.",
+        "data": {
+          "hora": "Hora de los avisos",
+          "entidades": "Avisar por (Telegram y otros)",
+          "servicios": "Avisar en estos móviles (app de Home Assistant)",
+          "detalle": "Poner en el aviso el nombre y la fecha",
+          "solo_admin": "Solo para administradores"
+        },
+        "data_description": {
+          "detalle": "Desactivado, el aviso solo dice cuántos vencimientos hay. Nunca lleva importes.",
+          "solo_admin": "Desactivado, cualquier usuario de esta casa puede abrir y cambiar los vencimientos. El calendario y el sensor los ven todos en cualquier caso."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Vencimientos ya está instalado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vencimientos",
+        "description": "Si no eliges ningún canal, los avisos salen en las notificaciones de Home Assistant.",
+        "data": {
+          "hora": "Hora de los avisos",
+          "entidades": "Avisar por (Telegram y otros)",
+          "servicios": "Avisar en estos móviles (app de Home Assistant)",
+          "detalle": "Poner en el aviso el nombre y la fecha",
+          "solo_admin": "Solo para administradores"
+        },
+        "data_description": {
+          "detalle": "Desactivado, el aviso solo dice cuántos vencimientos hay. Nunca lleva importes.",
+          "solo_admin": "Desactivado, cualquier usuario de esta casa puede abrir y cambiar los vencimientos. El calendario y el sensor los ven todos en cualquier caso."
+        }
+      }
+    }
+  }
+}

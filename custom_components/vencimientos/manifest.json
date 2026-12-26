@@ -1,0 +1,14 @@
+{
+  "domain": "vencimientos",
+  "name": "Vencimientos",
+  "codeowners": ["@semoja-ha"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom", "persistent_notification", "websocket_api"],
+  "documentation": "https://github.com/semoja-ha/HA-Control-Gastos-y-Vencimientos",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/semoja-ha/HA-Control-Gastos-y-Vencimientos/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.2.0"
+}

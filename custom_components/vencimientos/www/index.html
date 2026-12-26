@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis Vencimientos</title>
+<meta name="description" content="Suscripciones, seguros, luz, gas e ITV con avisos antes de cada renovación o factura.">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vencimientos">
+<link rel="stylesheet" href="styles.css?v=d38d7a4243">
+</head>
+<body>
+<header class="top">
+  <button id="btnMenu" class="icon-btn" aria-label="Menú de Home Assistant">☰</button>
+  <div class="titulo">
+    <h1>Mis Vencimientos</h1>
+    <p id="hoy" class="muted"></p>
+  </div>
+  <div class="top-acts">
+    <button id="btnInstalar" class="btn ghost" hidden>⬇ Instalar</button>
+    <button id="btnAjustes" class="icon-btn" aria-label="Ajustes">⚙</button>
+  </div>
+</header>
+
+<div id="iosHint" class="hint" hidden>
+  Para instalarla en el iPhone: pulsa <b>Compartir</b> <span aria-hidden="true">⬆</span> y luego <b>Añadir a pantalla de inicio</b>.
+  <button class="link" data-cerrar-hint>Entendido</button>
+</div>
+<div id="notifHint" class="hint" hidden>
+  Activa las notificaciones para recibir los avisos.
+  <button class="btn small" id="btnActivarNotif2">Activar</button>
+</div>
+
+<main>
+  <section class="stats">
+    <div class="stat"><span id="stAtencion" class="big">0</span><span class="muted">requieren atención</span></div>
+    <div class="stat"><span id="stMes" class="big">0 €</span><span class="muted">previsto al mes</span></div>
+    <div class="stat"><span id="stAnio" class="big">0 €</span><span class="muted">previsto al año</span></div>
+  </section>
+  <button id="btnGasto" class="btn ghost small btn-gasto" hidden>📊 Ver gasto por año</button>
+
+  <nav id="filtros" class="chips" aria-label="Filtrar por tipo"></nav>
+
+  <section id="gastoFiltro" hidden></section>
+  <section id="lista" class="lista" aria-live="polite"></section>
+</main>
+
+<button id="btnNuevo" class="fab" aria-label="Añadir">＋</button>
+
+<!-- Alta / edición -->
+<dialog id="dlgItem">
+  <form id="frmItem" method="dialog">
+    <h2 id="dlgTitulo">Nuevo</h2>
+    <label>Tipo
+      <select name="tipo" id="fTipo"></select>
+    </label>
+    <div class="row2 solo-otro">
+      <label>Concepto (opcional)
+        <input name="concepto" maxlength="30" list="conceptos" placeholder="Comunidad, Colegio, Gimnasio…">
+        <datalist id="conceptos"></datalist>
+      </label>
+      <label>Icono <select name="icono" id="fIcono"></select></label>
+    </div>
+    <label><span id="lblNombre">Nombre</span>
+      <input name="nombre" required maxlength="80" placeholder="Seguro del hogar, Internet, Gimnasio…">
+    </label>
+    <label class="no-itv">Compañía
+      <input name="compania" maxlength="80" placeholder="Compañía o proveedor">
+    </label>
+
+    <fieldset class="solo-itv">
+      <legend>Vehículo</legend>
+      <div class="row2">
+        <label>Matrícula <input name="matricula" maxlength="12" placeholder="1234 ABC"></label>
+        <label>Tipo
+          <select name="tipoVehiculo">
+            <option value="turismo">Turismo</option>
+            <option value="moto">Moto</option>
+            <option value="otro">Otro (fecha manual)</option>
+          </select>
+        </label>
+      </div>
+      <div class="row2">
+        <label>Fecha de matriculación <input type="date" name="fechaMatriculacion"></label>
+        <label>Última ITV pasada <input type="date" name="ultimaITV"></label>
+      </div>
+      <button type="button" class="btn ghost small" id="btnCalcITV">Calcular próxima ITV</button>
+      <p class="muted tiny">Cálculo orientativo (turismo: primera a los 4 años, cada 2 hasta los 10, después anual; moto: a los 4 y luego cada 2). Comprueba siempre la fecha de tu tarjeta ITV.</p>
+    </fieldset>
+
+    <div class="row2">
+      <label><span id="lblFecha">Próxima fecha</span>
+        <input type="date" name="fecha" required>
+      </label>
+      <label class="no-itv">Periodicidad
+        <select name="periodo" id="fPeriodo"></select>
+      </label>
+    </div>
+    <div class="row2">
+      <label>Importe (€)
+        <input type="number" name="importe" step="0.01" min="0" inputmode="decimal" placeholder="0,00">
+      </label>
+      <label>Avisarme (días antes)
+        <input type="number" name="aviso" min="0" max="365" inputmode="numeric" required>
+      </label>
+    </div>
+    <label class="solo-sus">Fecha de alta (opcional)
+      <input type="date" name="alta">
+      <span class="tiny">Si empezaste a mitad de año, evita que se estimen cobros de meses anteriores.</span>
+    </label>
+    <label>Nº póliza / contrato / CUPS
+      <input name="referencia" maxlength="80">
+    </label>
+    <label>Notas
+      <textarea name="notas" rows="2" maxlength="500"></textarea>
+    </label>
+    <div class="dlg-acts">
+      <button type="button" class="btn danger ghost" id="btnBorrar" hidden>Borrar</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Registrar / corregir un pago -->
+<dialog id="dlgPago">
+  <form id="frmPago" method="dialog">
+    <h2 id="pagoTitulo">Pago</h2>
+    <p class="muted tiny" id="pagoSub"></p>
+    <div class="row2">
+      <label>Fecha del pago <input type="date" name="f" required></label>
+      <label>Importe pagado (€)
+        <input type="number" name="imp" step="0.01" min="0" inputmode="decimal" placeholder="Sin importe">
+      </label>
+    </div>
+    <label class="check" id="pagoHabitual"><input type="checkbox" name="habitual"> Usar este importe como el habitual</label>
+    <div class="dlg-acts">
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Pagos de una compañía -->
+<dialog id="dlgHist">
+  <h2 id="histTitulo">Pagos</h2>
+  <p class="muted tiny" id="histResumen"></p>
+  <div id="histLista"></div>
+  <div class="dlg-acts">
+    <button type="button" class="btn ghost" id="btnPagoNuevo">＋ Añadir pago</button>
+    <span class="spacer"></span>
+    <button type="button" class="btn" data-cerrar>Cerrar</button>
+  </div>
+</dialog>
+
+<!-- Gasto real por año y tipo -->
+<dialog id="dlgGasto">
+  <h2>Gasto por año</h2>
+  <label class="campo">Año <select id="gastoAnio"></select></label>
+  <div id="gastoTabla"></div>
+  <p class="muted tiny" id="gastoNota"></p>
+  <div class="dlg-acts"><span class="spacer"></span><button type="button" class="btn" data-cerrar>Cerrar</button></div>
+</dialog>
+
+<!-- Importar lo encontrado en el extracto -->
+<dialog id="dlgExtracto">
+  <form id="frmExtracto" method="dialog">
+    <h2>Importar del extracto</h2>
+    <p class="muted tiny">Elige a qué compañía de la app va cada cargo encontrado. A las que ya tienes solo se les añaden los pagos que falten: no cambian ni su fecha ni tus ajustes.</p>
+    <div id="extLista"></div>
+    <div class="dlg-acts">
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn">Importar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Ajustes -->
+<dialog id="dlgAjustes">
+  <form method="dialog" id="frmAjustes">
+    <h2>Ajustes</h2>
+    <label>Margen de aviso por defecto (días)
+      <input type="number" id="cfgAviso" min="0" max="365" inputmode="numeric">
+    </label>
+
+    <h3>Avisos</h3>
+    <div class="solo-ha">
+      <p class="muted tiny">Avisa Home Assistant al entrar cada vencimiento en su margen y el mismo día. La hora y por dónde avisa se eligen en Ajustes → Dispositivos y servicios → Vencimientos → Configurar.</p>
+      <button type="button" class="btn ghost" id="btnProbarHA">Probar aviso</button>
+    </div>
+    <div class="solo-local">
+    <p class="muted tiny" id="estadoNotif"></p>
+    <button type="button" class="btn ghost" id="btnActivarNotif">Activar notificaciones</button>
+    <button type="button" class="btn ghost" id="btnProbarNotif">Probar aviso</button>
+    <p class="muted tiny">Los avisos más fiables en el móvil se consiguen añadiendo los vencimientos al calendario del teléfono: el aviso salta aunque la app esté cerrada.</p>
+    <button type="button" class="btn ghost" id="btnIcsTodo">📅 Añadir todo al calendario (.ics)</button>
+    </div>
+
+    <h3>Copia de seguridad</h3>
+    <p class="muted tiny solo-local">Los datos se guardan solo en este dispositivo. Exporta una copia para pasarla a otro móvil u ordenador.</p>
+    <p class="muted tiny solo-ha">Los datos se guardan en Home Assistant y entran en sus copias de seguridad. Exportar funciona mejor desde el navegador del ordenador que desde la app del móvil.</p>
+    <div class="row-btns">
+      <button type="button" class="btn ghost" id="btnExportar">Exportar copia</button>
+      <button type="button" class="btn ghost" id="btnImportar">Importar copia</button>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    </div>
+
+    <h3>Archivados</h3>
+    <div id="archivados" class="muted tiny"></div>
+
+    <div class="dlg-acts">
+      <button type="button" class="btn danger ghost" id="btnBorrarTodo">Borrar todo</button>
+      <span class="spacer"></span>
+      <button type="submit" class="btn">Cerrar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Preguntas -->
+<dialog id="dlgPregunta">
+  <form method="dialog">
+    <p id="pregTexto"></p>
+    <input id="pregValor" inputmode="numeric" aria-label="Respuesta">
+    <div class="dlg-acts">
+      <button type="submit" value="si" class="btn" id="pregSi"></button>
+      <button type="submit" value="otro" class="btn ghost" id="pregOtro"></button>
+      <span class="spacer"></span>
+      <button type="submit" value="" class="btn ghost" id="pregNo"></button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="app.js?v=b30b3507c0"></script>
+</body>
+</html>
