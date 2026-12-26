@@ -10,7 +10,7 @@ Una página en el menú lateral de Home Assistant para llevar lo que vence en ca
 
 *Datos inventados. Izquierda: la lista. Centro: al filtrar por un tipo salen sus totales. Derecha: un concepto propio.*
 
-> **Versión 0.2.0, reciente.** La 0.1 está en uso en una casa; las novedades de la 0.2.0 están probadas con datos inventados. Solo probada con Home Assistant 2026.12. La app está solo en español y los importes en euros.
+> > **Versión 0.2.0.** En uso en una casa, con Home Assistant 2026.12. La app está solo en español y los importes en euros.
 
 ## Qué hace
 
